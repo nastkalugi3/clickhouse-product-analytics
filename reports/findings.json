@@ -1,0 +1,130 @@
+{
+  "data_quality": {
+    "purchase_rows": 37343,
+    "repeat_rows": 9624,
+    "repeat_share": 0.2577189835,
+    "revenue": 3957966.38,
+    "revenue_naive": 5125113.92,
+    "overstatement": 0.294885663,
+    "products_seen_twice": 38705,
+    "products_with_price_change": 0
+  },
+  "november_drop": {
+    "visitors_before": 25134,
+    "visitors_after": 18038,
+    "visitors_change": -0.2823267287,
+    "revenue_change": -0.1482241771,
+    "revenue_change_abs": -20470.54,
+    "effects": {
+      "visitors_effect": -42328.9536936734,
+      "conversion_effect": 7872.1818585098,
+      "items_effect": -2438.4931372877,
+      "price_mix_effect": 16424.7248646454
+    },
+    "conversion_diff_ci": [
+      0.0028459498,
+      -0.0011490735,
+      0.0069013463
+    ],
+    "first_alert": "2020-11-23",
+    "groups": [
+      {
+        "category_group": "auto",
+        "before": 1138,
+        "after": 719,
+        "change_pct": -36.8189806678
+      },
+      {
+        "category_group": "stationery",
+        "before": 1611,
+        "after": 1101,
+        "change_pct": -31.6573556797
+      },
+      {
+        "category_group": "electronics",
+        "before": 5636,
+        "after": 3936,
+        "change_pct": -30.1632363378
+      },
+      {
+        "category_group": "appliances",
+        "before": 1460,
+        "after": 1030,
+        "change_pct": -29.4520547945
+      },
+      {
+        "category_group": "unknown",
+        "before": 8110,
+        "after": 5810,
+        "change_pct": -28.3600493218
+      },
+      {
+        "category_group": "computers",
+        "before": 6331,
+        "after": 4757,
+        "change_pct": -24.8617911862
+      },
+      {
+        "category_group": "construction",
+        "before": 983,
+        "after": 750,
+        "change_pct": -23.7029501526
+      }
+    ]
+  },
+  "january_growth": {
+    "total_change_ci": [
+      0.8820653329,
+      0.7456934376,
+      1.0263191661
+    ],
+    "gpu_change_ci": [
+      2.0884160005,
+      1.7667078461,
+      2.4744235634
+    ],
+    "rest_change_ci": [
+      -0.0082594828,
+      -0.0900877825,
+      0.090545469
+    ],
+    "rest_change_with_repeats_ci": [
+      0.0088180053,
+      -0.0790970696,
+      0.1097708524
+    ],
+    "gpu_share_of_growth": 1.0053875889,
+    "gpu_visitors": [
+      4871,
+      11196
+    ],
+    "gpu_conversion": [
+      0.1120919729,
+      0.14371204
+    ],
+    "gpu_conversion_diff_ci": [
+      0.0316200671,
+      0.0204536806,
+      0.0424380721
+    ],
+    "gpu_revenue_share": [
+      0.1697023209,
+      0.277184405,
+      0.4246364412,
+      0.6968163945,
+      0.7109524339
+    ],
+    "loss_if_gpu_returns_to_december": 0.467830691
+  },
+  "funnel_and_retention": {
+    "view_to_cart": 0.0775248179,
+    "cart_to_purchase": 0.4683089242,
+    "purchases_without_cart_share": 0.1552541625,
+    "next_month_retention": {
+      "2020-10": 0.0172322375,
+      "2020-11": 0.0159699389,
+      "2020-12": 0.0179799048,
+      "2021-01": 0.0250374492
+    }
+  }
+}

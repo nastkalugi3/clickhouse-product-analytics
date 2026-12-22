@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  pipeline:
+    runs-on: ubuntu-latest
+    env:
+      CLICKHOUSE_USER: analytics
+      CLICKHOUSE_PASSWORD: ci_only
+      ALLOW_DB_RESET: "1"
+    services:
+      clickhouse:
+        image: clickhouse/clickhouse-server:25.8
+        env:
+          CLICKHOUSE_USER: analytics
+          CLICKHOUSE_PASSWORD: ci_only
+          CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT: 1
+        ports: ["8123:8123"]
+        options: >-
+          --health-cmd "wget -qO- http://127.0.0.1:8123/ping"
+          --health-interval 5s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip, cache-dependency-path: requirements*.txt}
+      - run: pip install -r requirements-dev.txt
+      - run: ruff check . && ruff format --check .
+      - run: pytest -q
+
+  dag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t airflow-check -f docker/airflow.Dockerfile .
+      - name: The DAG file must import without errors
+        run: >-
+          docker run --rm -v "$PWD/dags:/opt/airflow/dags:ro" airflow-check
+          bash -c "python /opt/airflow/dags/product_analytics_daily.py"

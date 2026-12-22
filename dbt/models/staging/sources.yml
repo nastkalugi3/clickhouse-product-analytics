@@ -1,0 +1,16 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: raw
+    description: Events exactly as exported, one partition per day.
+    tables:
+      - name: events
+        columns:
+          - name: event_time
+            data_tests: [not_null]
+          - name: event_type
+            data_tests:
+              - accepted_values:
+                  arguments:
+                    values: [view, cart, purchase]

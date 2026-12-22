@@ -1,0 +1,23 @@
+name: product_analytics
+version: "1.0.0"
+profile: product_analytics
+model-paths: ["models"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+
+vars:
+  # Airflow passes one day here. Without them the whole history is rebuilt.
+  start_date: null
+  end_date: null
+
+models:
+  product_analytics:
+    staging:
+      +schema: staging
+      +materialized: view
+    marts:
+      +schema: marts
+      +materialized: table
+
+flags:
+  send_anonymous_usage_stats: false

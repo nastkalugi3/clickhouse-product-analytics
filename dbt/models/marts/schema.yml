@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: fct_events
+    description: One row per event, without exact copies. Rebuilt day by day.
+    columns:
+      - name: user_id
+        data_tests: [not_null]
+      - name: session_id
+        data_tests: [not_null]
+      - name: category_code
+        data_tests: [not_null]
+      - name: is_repeat_purchase
+        description: The same product bought again in the same session on the same day.
+
+  - name: mart_daily_kpi
+    description: Audience, buyers and revenue per UTC day. Revenue excludes repeated checkouts.
+    columns:
+      - name: event_date
+        data_tests: [unique, not_null]
+
+  - name: mart_period_drivers
+    description: Revenue change per week or month split into four factors (LMDI).
+
+  - name: mart_category_monthly
+    description: Revenue, buyers and conversion by category and month.
+
+  - name: mart_funnel_monthly
+    description: Ordered view, cart, purchase funnel per user, session and product.
+
+  - name: mart_buyer_cohorts
+    description: Share of first-time buyers who buy again in later months.
+
+  - name: mart_metric_alerts
+    description: Daily deviations from the usual level for the same weekday.
+    columns:
+      - name: metric
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [visitors, conversion, revenue]
