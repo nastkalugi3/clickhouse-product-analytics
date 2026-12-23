@@ -17,7 +17,7 @@ services:
     # One container with SQLite is enough for a single daily DAG on a laptop.
     # In production the scheduler, API server and metadata database are separate.
     command: standalone
-    environment: &pipeline_env
+    environment:
       CLICKHOUSE_HOST: clickhouse
       CLICKHOUSE_USER: ${CLICKHOUSE_USER}
       CLICKHOUSE_PASSWORD: ${CLICKHOUSE_PASSWORD}
