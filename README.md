@@ -1,5 +1,7 @@
 # Why did revenue change? Product analytics on ClickHouse, dbt and Airflow
 
+[![CI](https://github.com/nastkalugi3/clickhouse-product-analytics/actions/workflows/ci.yml/badge.svg)](https://github.com/nastkalugi3/clickhouse-product-analytics/actions/workflows/ci.yml)
+
 [Русская версия](README.ru.md) · Author: Anastasia Kalugina · Code: MIT
 
 An online electronics store lost 28% of its audience in one week, yet two months later its

@@ -1,5 +1,7 @@
 # Почему изменилась выручка? Продуктовая аналитика на ClickHouse, dbt и Airflow
 
+[![CI](https://github.com/nastkalugi3/clickhouse-product-analytics/actions/workflows/ci.yml/badge.svg)](https://github.com/nastkalugi3/clickhouse-product-analytics/actions/workflows/ci.yml)
+
 [English version](README.md) · Автор: Анастасия Калугина · Код: MIT
 
 Интернет-магазин электроники за неделю потерял 28% аудитории, а через два месяца его выручка
